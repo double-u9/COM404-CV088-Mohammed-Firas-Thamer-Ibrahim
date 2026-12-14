@@ -1,0 +1,61 @@
+query_position,query_source_index,query_class_id,query_class_name,method,rank,gallery_position,gallery_source_index,gallery_class_id,gallery_class_name,distance
+11,5356,0,adipose,chi_square,1,3296,86689,0,adipose,0.19892090599820797
+11,5356,0,adipose,chi_square,2,3421,63769,5,smooth muscle,0.3863334558935196
+11,5356,0,adipose,chi_square,3,1743,20891,0,adipose,0.40036574571419614
+11,5356,0,adipose,chi_square,4,3454,25021,0,adipose,0.45330856627853117
+11,5356,0,adipose,chi_square,5,1948,37308,0,adipose,0.45887881707993
+11,5356,0,adipose,chi_square,6,4916,79106,0,adipose,0.46490074711666096
+11,5356,0,adipose,chi_square,7,4897,27141,0,adipose,0.4667537529239463
+11,5356,0,adipose,chi_square,8,2402,51880,0,adipose,0.4828597476956872
+11,5356,0,adipose,chi_square,9,2744,41246,0,adipose,0.5035469310694034
+11,5356,0,adipose,chi_square,10,3395,519,0,adipose,0.5070343489320908
+11,5356,0,adipose,pca_m2,1,4975,75100,0,adipose,0.026162179193821154
+11,5356,0,adipose,pca_m2,2,3296,86689,0,adipose,0.03741019241303514
+11,5356,0,adipose,pca_m2,3,687,86425,0,adipose,0.03846673983168771
+11,5356,0,adipose,pca_m2,4,3388,8070,0,adipose,0.04395728133247572
+11,5356,0,adipose,pca_m2,5,1746,12497,0,adipose,0.05813981805459865
+11,5356,0,adipose,pca_m2,6,2864,58823,0,adipose,0.05855153543134308
+11,5356,0,adipose,pca_m2,7,2159,11411,0,adipose,0.06138962415681906
+11,5356,0,adipose,pca_m2,8,4611,58718,0,adipose,0.06271919313216098
+11,5356,0,adipose,pca_m2,9,2250,20999,0,adipose,0.06393151564012745
+11,5356,0,adipose,pca_m2,10,1925,44409,0,adipose,0.07049806051498933
+33,5721,1,background,chi_square,1,230,142,1,background,0.10278330554751783
+33,5721,1,background,chi_square,2,1993,6536,1,background,0.2002151538360056
+33,5721,1,background,chi_square,3,3810,20132,1,background,0.2528574779768078
+33,5721,1,background,chi_square,4,1954,77081,1,background,0.2790816593952824
+33,5721,1,background,chi_square,5,4519,55051,1,background,0.3298703043246852
+33,5721,1,background,chi_square,6,4915,34738,1,background,0.3638113900865104
+33,5721,1,background,chi_square,7,895,52950,1,background,0.37688201019028245
+33,5721,1,background,chi_square,8,3765,69251,1,background,0.4344950908617471
+33,5721,1,background,chi_square,9,4169,21544,1,background,0.4463812939018458
+33,5721,1,background,chi_square,10,246,30637,1,background,0.48219344814241594
+33,5721,1,background,pca_m2,1,994,39427,1,background,0.008360611485117828
+33,5721,1,background,pca_m2,2,441,46444,1,background,0.01031732552250496
+33,5721,1,background,pca_m2,3,2290,77766,1,background,0.014428827635560092
+33,5721,1,background,pca_m2,4,2209,80161,1,background,0.016138695680233996
+33,5721,1,background,pca_m2,5,2481,75049,1,background,0.01701967527063637
+33,5721,1,background,pca_m2,6,230,142,1,background,0.020958028837938732
+33,5721,1,background,pca_m2,7,191,58237,1,background,0.021525241848019894
+33,5721,1,background,pca_m2,8,3810,20132,1,background,0.02195898613534546
+33,5721,1,background,pca_m2,9,79,29838,1,background,0.025007414931771117
+33,5721,1,background,pca_m2,10,4205,68628,1,background,0.025323381866438233
+0,1477,2,debris,chi_square,1,988,47914,5,smooth muscle,2.2754532312534965
+0,1477,2,debris,chi_square,2,1966,75823,5,smooth muscle,2.284285278417717
+0,1477,2,debris,chi_square,3,1802,50726,2,debris,2.3309949087829027
+0,1477,2,debris,chi_square,4,1938,58471,5,smooth muscle,2.368453378264703
+0,1477,2,debris,chi_square,5,1369,43052,5,smooth muscle,2.4073745656021464
+0,1477,2,debris,chi_square,6,3545,66846,5,smooth muscle,2.4118336721510887
+0,1477,2,debris,chi_square,7,3116,38469,5,smooth muscle,2.413742711427026
+0,1477,2,debris,chi_square,8,2424,1386,5,smooth muscle,2.416609915641488
+0,1477,2,debris,chi_square,9,755,75697,8,colorectal adenocarcinoma epithelium,2.4171230094280247
+0,1477,2,debris,chi_square,10,1651,17276,2,debris,2.421376580999503
+0,1477,2,debris,pca_m2,1,1624,25717,8,colorectal adenocarcinoma epithelium,0.012230487117276395
+0,1477,2,debris,pca_m2,2,985,61711,6,normal colon mucosa,0.021240250508225065
+0,1477,2,debris,pca_m2,3,1769,57682,3,lymphocytes,0.023601907845120458
+0,1477,2,debris,pca_m2,4,267,69158,8,colorectal adenocarcinoma epithelium,0.027301764412308905
+0,1477,2,debris,pca_m2,5,814,82369,8,colorectal adenocarcinoma epithelium,0.027581239310637655
+0,1477,2,debris,pca_m2,6,3621,5990,6,normal colon mucosa,0.033531914280129624
+0,1477,2,debris,pca_m2,7,967,42506,6,normal colon mucosa,0.03460602268211192
+0,1477,2,debris,pca_m2,8,1349,19058,8,colorectal adenocarcinoma epithelium,0.039536334608931835
+0,1477,2,debris,pca_m2,9,447,53319,6,normal colon mucosa,0.04112034289465376
+0,1477,2,debris,pca_m2,10,3207,43386,8,colorectal adenocarcinoma epithelium,0.04497245099340676

@@ -1,0 +1,19 @@
+split,class_id,class_name,count
+gallery_train,0,adipose,556
+gallery_train,1,background,556
+gallery_train,2,debris,556
+gallery_train,3,lymphocytes,556
+gallery_train,4,mucus,556
+gallery_train,5,smooth muscle,555
+gallery_train,6,normal colon mucosa,555
+gallery_train,7,cancer-associated stroma,555
+gallery_train,8,colorectal adenocarcinoma epithelium,555
+query_test,0,adipose,56
+query_test,1,background,56
+query_test,2,debris,56
+query_test,3,lymphocytes,56
+query_test,4,mucus,56
+query_test,5,smooth muscle,55
+query_test,6,normal colon mucosa,55
+query_test,7,cancer-associated stroma,55
+query_test,8,colorectal adenocarcinoma epithelium,55
