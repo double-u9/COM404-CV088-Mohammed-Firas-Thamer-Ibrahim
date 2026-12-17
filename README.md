@@ -34,10 +34,12 @@ The download script verifies the published MD5 before accepting the file. The da
 Python 3.10 or later is required. From this project directory:
 
 ```powershell
-python -m pip install -r requirements.txt
-python data/download_pathmnist.py
-python -m src.prepare_data
-python -m src.train
+python -m pip install -r requirements.txt # For Installing dependencies
+python data/download_pathmnist.py # For Downloading the dataset
+python -m src.prepare_data # For Preparing the data
+python -m src.train # For Running the experiment with the default seed (42)
+
+python -m src.train --seed 27 # For Re-running the experiment with a different seed
 ```
 
 The downloader stores `data/pathmnist.npz` locally and checks its checksum. The full archive is not tracked by Git. A normal run writes actual metrics, selected official split indices, class counts, example rankings and figures to `results/`.
@@ -45,7 +47,7 @@ The downloader stores `data/pathmnist.npz` locally and checks its checksum. The 
 Run the automated unit and software-workflow tests with:
 
 ```powershell
-python -m pytest -q
+python -m pytest -q # For Running the tests
 ```
 
 The tests include a clearly labeled synthetic fixture for checking software behavior. Synthetic data are not used for project metrics or report results. In the current environment, all 11 tests passed and the full data run completed in about 8.5 seconds.
