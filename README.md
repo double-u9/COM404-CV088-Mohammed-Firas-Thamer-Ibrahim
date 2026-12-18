@@ -36,6 +36,8 @@ The download script verifies the published MD5 before accepting the file. The da
 Python 3.10 or later is required. From this project directory:
 
 ```powershell
+git clone https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim.git # For Cloning the repository
+cd COM404-CV088-Mohammed-Firas-Thamer-Ibrahim # For Entering the project directory
 python -m pip install -r requirements.txt # For Installing dependencies
 python data/download_pathmnist.py # For Downloading the dataset
 python -m src.prepare_data # For Preparing the data
