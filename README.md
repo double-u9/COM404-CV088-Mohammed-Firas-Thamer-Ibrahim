@@ -4,7 +4,7 @@
 **Course:** COM404 Computer Vision  
 **Project:** CV-088
 
-[![CLICK HERE FOR THE DEMO](https://img.shields.io/badge/YouTube-CLICK_HERE_FOR_THE_DEMO-red?style=for-the-badge&logo=youtube)](https://youtu.be/dDJNxu6Mwe4)
+[![CLICK HERE FOR THE DEMO](https://img.shields.io/badge/YouTube-CLICK_HERE_FOR_THE_DEMO-red?style=for-the-badge&logo=youtube)](https://youtu.be/dDJNxu6Mwe4) [![CLICK HERE FOR THE REPORT](https://img.shields.io/badge/PDF-CLICK_HERE_FOR_THE_REPORT-blue?style=for-the-badge&logo=adobeacrobatreader)](report/report.pdf)
 
 ## Problem
 
