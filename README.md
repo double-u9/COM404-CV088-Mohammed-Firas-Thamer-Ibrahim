@@ -4,6 +4,8 @@
 **Course:** COM404 Computer Vision  
 **Project:** CV-088
 
+[![CLICK HERE FOR THE DEMO](https://img.shields.io/badge/YouTube-CLICK_HERE_FOR_THE_DEMO-red?style=for-the-badge&logo=youtube)](https://youtu.be/dDJNxu6Mwe4)
+
 ## Problem
 
 Given a small PathMNIST tissue image, retrieve visually similar examples from a gallery. The project uses the PathMNIST tissue label as the relevance judgement and evaluates the first ten results and the complete ranked gallery.
