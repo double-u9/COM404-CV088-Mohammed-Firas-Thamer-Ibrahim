@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture Retrieval · COM404 CV-088</title>
+<meta name="description" content="Medical image retrieval with texture descriptors: LBP and colour histograms on PathMNIST, ranked with χ² and Euclidean distance. COM404 Computer Vision, project CV-088.">
+<meta name="theme-color" content="#f6efe6">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <span class="tag">COM404 · CV-088</span>
+    <nav aria-label="Sections">
+      <a href="#lbp">LBP lab</a>
+      <a href="#descriptor">Descriptor</a>
+      <a href="#results">Results</a>
+      <a href="#run">Run it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">Computer Vision coursework</p>
+      <h1>Texture<br>Retrieval</h1>
+      <p class="lede">Show it one small tissue patch. It ranks 5,000 others by how alike their texture and colour look, and hands back the closest ten.</p>
+      <p class="byline">Mohammed Firas Thamer Ibrahim · COM404 Computer Vision · Project CV-088</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim">Open the repository</a>
+        <a class="btn ghost" href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim/blob/main/report/report.pdf">Read the report</a>
+        <a class="btn ghost" href="https://youtu.be/dDJNxu6Mwe4">Watch the demo</a>
+      </div>
+    </div>
+    <figure class="slide" aria-label="Decorative glass slide with a generated pink and purple pixel pattern">
+      <div class="slide-glass">
+        <canvas id="mosaic" width="28" height="28"></canvas>
+        <span class="slide-label">28 × 28<br>RGB</span>
+      </div>
+      <figcaption>Generated pattern for decoration. Not a dataset image.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap facts-in">
+    <div><b>5,000</b><span>gallery patches, from the official train split</span></div>
+    <div><b>500</b><span>query patches, from the official test split</span></div>
+    <div><b>9</b><span>tissue classes, balanced in both sets</span></div>
+    <div><b>58</b><span>numbers describe each patch</span></div>
+  </div>
+</section>
+
+<section class="block" id="question">
+  <div class="wrap two">
+    <div>
+      <h2><span class="no">01</span> The question</h2>
+      <p>PathMNIST is a set of colon tissue patches, each only 28 by 28 pixels, from the MedMNIST v2 collection. Given one patch from the test split, the project looks for the most similar patches in a gallery drawn from the train split.</p>
+      <p>A result counts as relevant when it carries the same tissue label as the query. The project scores the first ten results with Precision@10, and the whole ranked gallery with mean average precision.</p>
+    </div>
+    <ul class="classes" aria-label="The nine tissue classes">
+      <li>adipose</li><li>background</li><li>debris</li>
+      <li>lymphocytes</li><li>mucus</li><li>smooth muscle</li>
+      <li>normal colon mucosa</li><li>cancer-associated stroma</li><li>colorectal adenocarcinoma epithelium</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block lab" id="lbp">
+  <div class="wrap">
+    <h2><span class="no">02</span> LBP lab</h2>
+    <p class="sub">Texture is read with a rotation-invariant uniform Local Binary Pattern, LBP<sup>riu2</sup><sub>8,1</sub>. Every pixel compares itself with eight points on a circle of radius 1 around it. Try it on one 3 × 3 neighbourhood below: tap a cell to make it brighter, or long-press (right-click) to make it darker.</p>
+
+    <div class="lab-grid">
+      <div class="panel">
+        <div class="panel-h">Neighbourhood (grey levels)</div>
+        <div class="cells" id="cells" role="grid" aria-label="3 by 3 grey levels"></div>
+        <div class="presets" role="group" aria-label="Presets">
+          <button type="button" data-preset="spot">Bright spot</button>
+          <button type="button" data-preset="edge">Edge</button>
+          <button type="button" data-preset="flat">Flat</button>
+          <button type="button" data-preset="noise">Noisy</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">Eight samples on the circle</div>
+        <svg id="ring" viewBox="0 0 220 220" role="img" aria-label="Eight sample points and their bits"></svg>
+        <p class="note">Diagonal points fall between pixels, so their values come from bilinear interpolation, as in <code>src/features.py</code>.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">Code for the centre pixel</div>
+        <div class="readout">
+          <div><span>bits, counter-clockwise from the right</span><b id="bits">00000000</b></div>
+          <div><span>0/1 changes around the circle</span><b id="trans">0</b></div>
+          <div><span>pattern</span><b id="kind">uniform</b></div>
+          <div class="big"><span>LBP<sup>riu2</sup> code</span><b id="code">0</b></div>
+        </div>
+        <p class="note" id="why"></p>
+        <div class="bins" id="bins" aria-label="The ten LBP bins"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="descriptor">
+  <div class="wrap">
+    <h2><span class="no">03</span> Fifty-eight numbers per patch</h2>
+    <p class="sub">The LBP codes of all inner pixels become a normalised 10-bin histogram. Three normalised 16-bin colour histograms, one each for red, green and blue, are added after it. Together they make a 58-dimensional, nonnegative descriptor.</p>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="strip-key">
+      <span><i class="k lbp"></i>LBP texture · 10</span>
+      <span><i class="k r"></i>Red · 16</span>
+      <span><i class="k g"></i>Green · 16</span>
+      <span><i class="k b"></i>Blue · 16</span>
+    </div>
+    <p class="note center">Bar heights here are made up to show the layout, not taken from a real patch.</p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>χ² distance</h3>
+        <p class="formula">d(a, b) = Σ<sub>i</sub> (a<sub>i</sub> − b<sub>i</sub>)² / (a<sub>i</sub> + b<sub>i</sub>)</p>
+        <p>The course-note histogram distance, used on the full 58-D descriptor. Bins where both values are zero are skipped.</p>
+      </article>
+      <article class="card">
+        <h3>Euclidean distance</h3>
+        <p class="formula">d(a, b) = √ Σ<sub>i</sub> (a<sub>i</sub> − b<sub>i</sub>)²</p>
+        <p>The straight-line comparison, on the same 58 numbers.</p>
+      </article>
+      <article class="card">
+        <h3>PCA + Euclidean</h3>
+        <p class="formula">M = 2, 4, 8, 16, 32, 48, 58</p>
+        <p>PCA is fitted on the gallery only, then Euclidean ranking runs at each of these sizes to see how much can be thrown away.</p>
+      </article>
+    </div>
+    <figure class="fig">
+      <img src="img/pipeline.webp" width="1400" height="732" loading="lazy" alt="Diagram: 5,000 train gallery images and 500 test queries go through a texture branch (grayscale, circular LBP riu2, 10 bins) and a colour branch (16 bins per channel, 48 bins), are joined into a 58-D descriptor, compared with χ², Euclidean or PCA plus Euclidean, and all 5,000 gallery images are ranked to return the top 10.">
+      <figcaption>The method, from the repository's <code>results/method_pipeline.png</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block results" id="results">
+  <div class="wrap">
+    <h2><span class="no">04</span> Results</h2>
+    <p class="sub">One deterministic, class-balanced run with seed 42. Every query ranks all 5,000 gallery images. These are the numbers from the repository's README and <code>results/retrieval_metrics.csv</code>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Dims</th><th scope="col">Precision@10</th><th scope="col">mAP</th></tr></thead>
+        <tbody>
+          <tr><td>Euclidean histogram</td><td>58</td><td>0.5518</td><td>0.2749</td></tr>
+          <tr class="best"><td>χ² histogram</td><td>58</td><td><b>0.5738</b></td><td><b>0.2972</b></td></tr>
+          <tr><td>PCA + Euclidean</td><td>2</td><td>0.3442</td><td>0.2623</td></tr>
+          <tr><td>PCA + Euclidean</td><td>4</td><td>0.3994</td><td>0.2475</td></tr>
+          <tr><td>PCA + Euclidean</td><td>8</td><td>0.4752</td><td>0.2675</td></tr>
+          <tr><td>PCA + Euclidean</td><td>16</td><td>0.5182</td><td>0.2710</td></tr>
+          <tr><td>PCA + Euclidean</td><td>32</td><td>0.5540</td><td>0.2746</td></tr>
+          <tr><td>PCA + Euclidean</td><td>48</td><td>0.5518</td><td>0.2749</td></tr>
+          <tr><td>PCA + Euclidean</td><td>58</td><td>0.5518</td><td>0.2749</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">χ² comes out on top for both scores. PCA catches up with plain Euclidean at around 32 dimensions.</p>
+
+    <figure class="fig">
+      <img src="img/pca-effect.webp" width="1400" height="598" loading="lazy" alt="Two line charts of score against PCA dimension. Precision@10 rises from about 0.34 at 2 dimensions to about 0.55 at 32 and stays there, just under the χ² line. Mean average precision stays flat near 0.25 to 0.27, under the χ² line near 0.30.">
+      <figcaption>Score against PCA dimension, from <code>results/pca_dimension_effect.png</code>.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="img/example-queries.webp" width="1400" height="767" loading="lazy" alt="Three query patches (adipose, background, debris) each followed by their five nearest χ² results. Green frames mark the same tissue label and red frames a different one. Background matches all five; adipose matches four of five; debris matches one of five, with smooth muscle patches in the rest.">
+      <figcaption>Example χ² searches. Green frame: same tissue label. Red frame: a different one. Patches are PathMNIST images (CC BY 4.0).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="run">
+  <div class="wrap two">
+    <div>
+      <h2><span class="no">05</span> Run it</h2>
+      <p>Needs Python 3.10 or later and runs on the CPU only. The downloader fetches the official archive and checks its MD5 before using it. The dataset is never committed to the repository.</p>
+      <p>A run writes the metrics, the chosen split indices, class counts, example rankings and the figures to <code>results/</code>. The tests use a clearly labelled synthetic fixture, which is never used for the reported numbers.</p>
+    </div>
+<pre class="term"><code>git clone https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim.git
+cd COM404-CV088-Mohammed-Firas-Thamer-Ibrahim
+python -m pip install -r requirements.txt
+python data/download_pathmnist.py
+python -m src.prepare_data
+python -m src.train            # seed 42
+python -m src.train --seed 27  # another seed
+python -m pytest -q</code></pre>
+  </div>
+</section>
+
+<section class="block files">
+  <div class="wrap">
+    <h2><span class="no">06</span> Where things live</h2>
+    <ul class="files-list">
+      <li><code>src/features.py</code><span>LBP and RGB histograms</span></li>
+      <li><code>src/model.py</code><span>PCA, χ² and Euclidean distances, gallery ranking</span></li>
+      <li><code>src/evaluate.py</code><span>Precision@k and mAP</span></li>
+      <li><code>src/prepare_data.py</code><span>archive check and class-balanced sampling</span></li>
+      <li><code>src/train.py</code><span>the full experiment, tables and figures</span></li>
+      <li><code>data/download_pathmnist.py</code><span>official download with checksum</span></li>
+      <li><code>docs/</code><span>assignment spec, plan and course alignment</span></li>
+      <li><code>tests/</code><span>unit tests and a synthetic integration fixture</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block limits">
+  <div class="wrap two">
+    <div>
+      <h2><span class="no">07</span> Limits</h2>
+      <p>The patches are downsampled to 28 × 28, and "relevant" simply means the same tissue label. That makes this an educational retrieval exercise. These results do not show clinical usefulness or diagnostic performance, and the run uses a reproducible subset rather than the full official split.</p>
+    </div>
+    <div>
+      <h2><span class="no">08</span> Credits</h2>
+      <p><b>Course.</b> LBP, χ², PCA and k-NN are implemented from the COM404 Computer Vision lecture notes and slides. No outside implementation code is copied. <code>docs/COURSE_ALIGNMENT.md</code> gives the equations and lecture locations.</p>
+      <p><b>Dataset.</b> PathMNIST from <a href="https://medmnist.com/v2">MedMNIST v2</a>, licensed <a href="https://github.com/MedMNIST/MedMNIST#license-and-citation">CC BY 4.0</a>. Yang et al., <a href="https://doi.org/10.1038/s41597-022-01721-8">MedMNIST v2</a>, Scientific Data, 2023.</p>
+      <p><b>AI assistance.</b> As the README states, OpenAI Codex helped with requirements analysis, implementation, debugging and report drafting.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Texture Retrieval · Mohammed Firas · MIT licence</span>
+    <span>Educational project. Not for clinical use.</span>
+    <a href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim">GitHub</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
